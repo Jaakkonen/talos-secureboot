@@ -1,0 +1,2 @@
+FROM ghcr.io/siderolabs/imager:v1.13.0
+COPY installer /usr/bin/installer

@@ -1,0 +1,44 @@
+# Build output
+/_out/
+/build/installer
+/iso-extract/
+
+# Upstream Talos source clone (has its own .git)
+/talos/
+
+# Runtime sockets / state
+/_signerd-run/
+
+# OVMF firmware copies used for boot testing
+/ovmf-code.fd
+/ovmf-vars.fd
+
+# PCR signing artifacts
+/pcrpkey.bin
+/pcrsig.bin
+
+# Built OCI image artifacts
+**/oci-layout/
+**/*.oci.tar
+
+# Compiled Go binaries (named after their directory)
+/signer/signer
+/yubikey-signer/yubikey-signer
+
+# No key material — private keys, our own certs, attestation artifacts.
+# Exception: the two generic-public Yubico CA files that attest.py needs to
+# verify a YubiKey attestation chain.
+*.key
+*.pem
+*.crt
+*.der
+!yubikey-signer/yubico-intermediate.pem
+!yubikey-signer/yubico-piv-root.pem
+
+# Editor / OS junk
+*.swp
+*.swo
+*~
+.DS_Store
+.idea/
+.vscode/
